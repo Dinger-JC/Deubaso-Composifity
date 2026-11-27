@@ -16,6 +16,12 @@ Modern app for downloading videos from <b>18+</b> websites Downloads videos and 
 <img src="https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram">
 </a>
 
+<br>
+
+<a href="https://hub.xerj.org/contributors/Dinger-JC">
+  <img src="https://hub.xerj.org/contributors/Dinger-JC/badge.svg" alt="XERJ Corpus Hub contributor">
+</a>
+
 <h2>
 Frameworks
 </h2>
