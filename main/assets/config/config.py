@@ -20,9 +20,13 @@ from PySide6.QtWidgets import *
 
 # Корневая папка проекта
 if getattr(sys, 'frozen', False):
-    project = Path(sys.executable).resolve().parent.parent
+    bundle = Path(getattr(sys, '_MEIPASS', Path(sys.executable).resolve().parent))
+    project = Path(sys.executable).resolve().parent
+    if not (bundle / 'assets' / 'config' / 'sites.json').is_file():
+        bundle = project
 else:
-    project = Path(__file__).resolve().parent.parent.parent
+    bundle = Path(__file__).resolve().parent.parent.parent
+    project = bundle
 
 # Индивидуальная папка
 (project / 'data').mkdir(parents = True, exist_ok = True)
@@ -31,44 +35,44 @@ else:
 files = {
     'assets': {
         'config': {
-            'colors': project / 'assets' / 'config' / 'colors.json',
-            'config': project / 'assets' / 'config' / 'config.py',
-            'sites': project / 'assets' / 'config' / 'sites.json'
+            'colors': bundle / 'assets' / 'config' / 'colors.json',
+            'config': bundle / 'assets' / 'config' / 'config.py',
+            'sites': bundle / 'assets' / 'config' / 'sites.json'
         },
         'fonts': {
-            'font': project / 'assets' / 'fonts' / 'universal_antiqua.ttf',
-            'font_logs': project / 'assets' / 'fonts' / 'jetbrains_mono_nl.ttf'
+            'font': bundle / 'assets' / 'fonts' / 'universal_antiqua.ttf',
+            'font_logs': bundle / 'assets' / 'fonts' / 'jetbrains_mono_nl.ttf'
         },
         'images': {
             'png': {
-                'logo': project / 'assets' / 'images' / 'png' / 'logo.png',
-                'preview': project / 'assets' / 'images' / 'png' / 'preview.png'
+                'preview': bundle / 'assets' / 'images' / 'png' / 'preview.png'
             },
             'svg': {
                 'blocks': {
-                    'clock': project / 'assets' / 'images' / 'svg' / 'bars' / 'clock.svg',
-                    'folder': project / 'assets' / 'images' / 'svg' / 'bars' / 'folder.svg'
+                    'clock': bundle / 'assets' / 'images' / 'svg' / 'bars' / 'clock.svg',
+                    'folder': bundle / 'assets' / 'images' / 'svg' / 'bars' / 'folder.svg'
                 },
                 'buttons': {
-                    'github': project / 'assets' / 'images' / 'svg' / 'buttons' / 'github.svg',
-                    'info': project / 'assets' / 'images' / 'svg' / 'buttons' / 'info.svg',
-                    'logs': project / 'assets' / 'images' / 'svg' / 'buttons' / 'logs.svg',
-                    'settings': project / 'assets' / 'images' / 'svg' / 'buttons' / 'settings.svg',
-                    'stop': project / 'assets' / 'images' / 'svg' / 'buttons' / 'stop.svg',
-                    'telegram': project / 'assets' / 'images' / 'svg' / 'buttons' / 'telegram.svg',
-                    'tiktok': project / 'assets' / 'images' / 'svg' / 'buttons' / 'tiktok.svg',
-                    'trash': project / 'assets' / 'images' / 'svg' / 'buttons' / 'trash.svg'
+                    'github': bundle / 'assets' / 'images' / 'svg' / 'buttons' / 'github.svg',
+                    'info': bundle / 'assets' / 'images' / 'svg' / 'buttons' / 'info.svg',
+                    'logs': bundle / 'assets' / 'images' / 'svg' / 'buttons' / 'logs.svg',
+                    'settings': bundle / 'assets' / 'images' / 'svg' / 'buttons' / 'settings.svg',
+                    'stop': bundle / 'assets' / 'images' / 'svg' / 'buttons' / 'stop.svg',
+                    'telegram': bundle / 'assets' / 'images' / 'svg' / 'buttons' / 'telegram.svg',
+                    'tiktok': bundle / 'assets' / 'images' / 'svg' / 'buttons' / 'tiktok.svg',
+                    'trash': bundle / 'assets' / 'images' / 'svg' / 'buttons' / 'trash.svg'
                 },
                 'other': {
-                    'download': project / 'assets' / 'images' / 'svg' / 'other' / 'download.svg',
-                    'link': project / 'assets' / 'images' / 'svg' / 'other' / 'link.svg'
+                    'download': bundle / 'assets' / 'images' / 'svg' / 'other' / 'download.svg',
+                    'link': bundle / 'assets' / 'images' / 'svg' / 'other' / 'link.svg',
+                    'logo': bundle / 'assets' / 'images' / 'svg' / 'other' / 'logo.svg'
                 }
             }
         }
     },
     'bin': {
-        'ffmpeg': project / 'bin' / 'ffmpeg.exe',
-        'ffprobe': project / 'bin' / 'ffprobe.exe'
+        'ffmpeg': bundle / 'bin' / 'ffmpeg.exe',
+        'ffprobe': bundle / 'bin' / 'ffprobe.exe'
     },
     'data': {
         'history': project / 'data' / 'history.json',
@@ -124,7 +128,7 @@ retries = 5
 
 # Для интерфейса
 name = 'Deubaso Composifity'
-version = '2026.12.10.0'
+version = '2026.12.10.1'
 
 size_window = (1000, 600)
 size_preview = (534, 300)
@@ -148,7 +152,7 @@ length = size_window[0] - margin * 2
 def Window(window, title: str, name: str):
     '''Главное окно'''
     window.setWindowTitle(title)
-    window.setWindowIcon(QIcon(str(files['assets']['images']['png']['logo'])))
+    window.setWindowIcon(QIcon(str(files['assets']['images']['svg']['other']['logo'])))
     window.setFixedSize(size_window[0], size_window[1])
     window.setStyleSheet(f'''
         QMainWindow {{

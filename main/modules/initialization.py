@@ -34,6 +34,9 @@ def Checking_Files():
     error = False
     items = list(files.items())
 
+    if getattr(sys, 'frozen', False):
+        items = [(key, value) for key, value in items if key != 'modules']
+
     while items:
         name, value = items.pop()
 
