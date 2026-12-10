@@ -11,6 +11,7 @@ import math
 import os
 import re
 import secrets
+import subprocess
 from datetime import timedelta, datetime
 from fractions import Fraction
 from pathlib import Path
@@ -22,6 +23,7 @@ import ffmpeg
 import yt_dlp
 from bs4 import BeautifulSoup
 from curl_cffi import requests
+from ffmpeg._utils import convert_kwargs_to_cmd_line_args
 from io import BytesIO
 from mutagen.mp4 import MP4
 from PIL import Image
@@ -400,13 +402,38 @@ class CORE:
             self.signals.signal_status.emit('warning', f'Error get preview: {e}')
             log.warning(f'Error get preview: {e}')
 
+    def FFProbe(self, url: str) -> dict:
+        '''Запуск ffprobe без консоли для exe'''
+        command = [
+            str(files['bin']['ffprobe']),
+            '-show_format',
+            '-show_streams',
+            '-of',
+            'json',
+            *convert_kwargs_to_cmd_line_args(self.ffprobe_options),
+            url
+        ]
+
+        options = {'creationflags': subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {}
+
+        process = subprocess.run(
+            command,
+            stdout = subprocess.PIPE,
+            stderr = subprocess.PIPE,
+            **options
+        )
+
+        if process.returncode != 0:
+            raise ffmpeg.Error('ffprobe', process.stdout, process.stderr)
+        return json.loads(process.stdout.decode('utf-8'))
+
     def Get_Info(self):
         '''Получение дополнительной информации'''
         self.signals.signal_status.emit('info', 'Getting info...')
         log.info('Getting info...')
 
         try:
-            ffprobe_video_info = ffmpeg.probe(self.video, cmd = files['bin']['ffprobe'],  **self.ffprobe_options)
+            ffprobe_video_info = self.FFProbe(self.video)
             video_stream = next((stream for stream in ffprobe_video_info['streams'] if stream['codec_type'] == 'video'), None)
 
             try:
