@@ -65,7 +65,7 @@ class LOGS():
 
                 color: {colors['signal']['info']};
                 font-size: {font_small}px;
-                font-family: {files['content']['font_logs']};
+                font-family: {files['assets']['fonts']['font_logs']};
                 outline: 0;
             }}
 

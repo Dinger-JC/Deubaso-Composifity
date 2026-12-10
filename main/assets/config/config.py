@@ -20,56 +20,60 @@ from PySide6.QtWidgets import *
 
 # Корневая папка проекта
 if getattr(sys, 'frozen', False):
-    project = Path(sys.executable).resolve().parent
+    project = Path(sys.executable).resolve().parent.parent
 else:
-    project = Path(__file__).resolve().parent.parent
+    project = Path(__file__).resolve().parent.parent.parent
 
 # Индивидуальная папка
 (project / 'data').mkdir(parents = True, exist_ok = True)
 
 # Файлы
 files = {
+    'assets': {
+        'config': {
+            'colors': project / 'assets' / 'config' / 'colors.json',
+            'config': project / 'assets' / 'config' / 'config.py',
+            'sites': project / 'assets' / 'config' / 'sites.json'
+        },
+        'fonts': {
+            'font': project / 'assets' / 'fonts' / 'universal_antiqua.ttf',
+            'font_logs': project / 'assets' / 'fonts' / 'jetbrains_mono_nl.ttf'
+        },
+        'images': {
+            'png': {
+                'logo': project / 'assets' / 'images' / 'png' / 'logo.png',
+                'preview': project / 'assets' / 'images' / 'png' / 'preview.png'
+            },
+            'svg': {
+                'blocks': {
+                    'clock': project / 'assets' / 'images' / 'svg' / 'bars' / 'clock.svg',
+                    'folder': project / 'assets' / 'images' / 'svg' / 'bars' / 'folder.svg'
+                },
+                'buttons': {
+                    'github': project / 'assets' / 'images' / 'svg' / 'buttons' / 'github.svg',
+                    'info': project / 'assets' / 'images' / 'svg' / 'buttons' / 'info.svg',
+                    'logs': project / 'assets' / 'images' / 'svg' / 'buttons' / 'logs.svg',
+                    'settings': project / 'assets' / 'images' / 'svg' / 'buttons' / 'settings.svg',
+                    'stop': project / 'assets' / 'images' / 'svg' / 'buttons' / 'stop.svg',
+                    'telegram': project / 'assets' / 'images' / 'svg' / 'buttons' / 'telegram.svg',
+                    'tiktok': project / 'assets' / 'images' / 'svg' / 'buttons' / 'tiktok.svg',
+                    'trash': project / 'assets' / 'images' / 'svg' / 'buttons' / 'trash.svg'
+                },
+                'other': {
+                    'download': project / 'assets' / 'images' / 'svg' / 'other' / 'download.svg',
+                    'link': project / 'assets' / 'images' / 'svg' / 'other' / 'link.svg'
+                }
+            }
+        }
+    },
     'bin': {
         'ffmpeg': project / 'bin' / 'ffmpeg.exe',
         'ffprobe': project / 'bin' / 'ffprobe.exe'
-    },
-    'content': {
-        'colors': project / 'content' / 'colors.json',
-        'config': project / 'content' / 'config.py',
-        'font': project / 'content' / 'universal_antiqua.ttf',
-        'font_logs': project / 'content' / 'jetbrains_mono_nl.ttf',
-        'sites': project / 'content' / 'sites.json'
     },
     'data': {
         'history': project / 'data' / 'history.json',
         'logs': project / 'data' / 'logs.log',
         'settings': project / 'data' / 'settings.json'
-    },
-    'images': {
-        'png': {
-            'logo': project / 'images' / 'png' / 'logo.png',
-            'preview': project / 'images' / 'png' / 'preview.png'
-        },
-        'svg': {
-            'blocks': {
-                'clock': project / 'images' / 'svg' / 'bars' / 'clock.svg',
-                'folder': project / 'images' / 'svg' / 'bars' / 'folder.svg'
-            },
-            'buttons': {
-                'github': project / 'images' / 'svg' / 'buttons' / 'github.svg',
-                'info': project / 'images' / 'svg' / 'buttons' / 'info.svg',
-                'logs': project / 'images' / 'svg' / 'buttons' / 'logs.svg',
-                'settings': project / 'images' / 'svg' / 'buttons' / 'settings.svg',
-                'stop': project / 'images' / 'svg' / 'buttons' / 'stop.svg',
-                'telegram': project / 'images' / 'svg' / 'buttons' / 'telegram.svg',
-                'tiktok': project / 'images' / 'svg' / 'buttons' / 'tiktok.svg',
-                'trash': project / 'images' / 'svg' / 'buttons' / 'trash.svg'
-            },
-            'other': {
-                'download': project / 'images' / 'svg' / 'other' / 'download.svg',
-                'link': project / 'images' / 'svg' / 'other' / 'link.svg'
-            }
-        }
     },
     'modules': {
         'core': project / 'modules' / 'core.py',
@@ -84,11 +88,11 @@ files = {
 }
 
 # Сайты
-with open(files['content']['sites'], encoding = 'utf-8') as file:
+with open(files['assets']['config']['sites'], encoding = 'utf-8') as file:
     sites = json.load(file)
 
 # Цвета
-with open(files['content']['colors'], encoding = 'utf-8') as file:
+with open(files['assets']['config']['colors'], encoding = 'utf-8') as file:
     colors = json.load(file)
 
 # Настройки
@@ -113,14 +117,14 @@ placeholder = 'Strip2, AnalMedia, Rule34Video, XGroovy, PornoBomba'
 
 # Для ядра
 chrome = '131'
-tags = ('4k', '2k', '1080p', '720p', '640p', '480p', '360p', '240p', '144p')
+tags_quality = ('144p', '240p', '360p', '480p', '640p', '720p', '1080p', '2k', '4k')
 factor = {'KiB': 1_024, 'MiB': 1_048_576, 'GiB': 1_073_741_824}
 timeout = 30
 retries = 5
 
 # Для интерфейса
 name = 'Deubaso Composifity'
-version = '2026.10.22.2'
+version = '2026.12.10.0'
 
 size_window = (1000, 600)
 size_preview = (534, 300)
@@ -144,7 +148,7 @@ length = size_window[0] - margin * 2
 def Window(window, title: str, name: str):
     '''Главное окно'''
     window.setWindowTitle(title)
-    window.setWindowIcon(QIcon(str(files['images']['png']['logo'])))
+    window.setWindowIcon(QIcon(str(files['assets']['images']['png']['logo'])))
     window.setFixedSize(size_window[0], size_window[1])
     window.setStyleSheet(f'''
         QMainWindow {{
@@ -168,7 +172,7 @@ def Window(window, title: str, name: str):
         background: transparent;
         color: {colors['signal']['info']};
         font-size: {font_small}px;
-        font-family: {files['content']['font_logs']};
+        font-family: {files['assets']['fonts']['font_logs']};
     ''')
 
 
@@ -186,6 +190,7 @@ class STYLES:
             border-radius: 4px;
 
             color: {colors['signal']['text']};
+            font: {files['assets']['fonts']['font_logs']};
             font-size: {font_big}px;
             padding: 2px;
         }}
@@ -281,13 +286,13 @@ class Main_Layouts:
             'geometry': [858, bottom, size_big, size_big],
             'title': None,
             'tooltip': 'Abort the download',
-            'icon': files['images']['svg']['buttons']['stop']
+            'icon': files['assets']['images']['svg']['buttons']['stop']
         },
         'settings': {
             'geometry': [930, bottom, size_big, size_big],
             'title': None,
             'tooltip': 'Settings',
-            'icon': files['images']['svg']['buttons']['settings']
+            'icon': files['assets']['images']['svg']['buttons']['settings']
         }
     }
 
@@ -296,12 +301,12 @@ class Settings_Layouts:
         'history': {
             'geometry': [margin, 95, length, size_big],
             'tooltip': 'Record link history',
-            'icon': files['images']['svg']['blocks']['clock']
+            'icon': files['assets']['images']['svg']['blocks']['clock']
         },
         'folder': {
             'geometry': [margin, 165, length, size_big],
             'tooltip': 'Path for saving downloaded videos',
-            'icon': files['images']['svg']['blocks']['folder']
+            'icon': files['assets']['images']['svg']['blocks']['folder']
         }
     }
 
@@ -309,35 +314,35 @@ class Settings_Layouts:
         'github': {
             'geometry': [930, bottom, size_big, size_big],
             'tooltip': 'Open GitHub repository',
-            'icon': files['images']['svg']['buttons']['github'],
+            'icon': files['assets']['images']['svg']['buttons']['github'],
             'link': 'https://github.com/Dinger-JC/Deubaso-Composifity'
         },
         'telegram': {
             'geometry': [860, bottom, size_big, size_big],
             'tooltip': 'Open Telegram channel',
-            'icon': files['images']['svg']['buttons']['telegram'],
+            'icon': files['assets']['images']['svg']['buttons']['telegram'],
             'link': 'https://t.me/Jitus_Circus'
         },
         'tiktok': {
             'geometry': [790, bottom, size_big, size_big],
             'tooltip': 'Open TikTok account',
-            'icon': files['images']['svg']['buttons']['tiktok'],
+            'icon': files['assets']['images']['svg']['buttons']['tiktok'],
             'link': 'https://www.tiktok.com/@dinger_jc'
         },
         'info': {
             'geometry': [margin, bottom, size_big, size_big],
             'tooltip': 'Info',
-            'icon': files['images']['svg']['buttons']['info']
+            'icon': files['assets']['images']['svg']['buttons']['info']
         },
         'logs': {
             'geometry': [margin * 2 + size_big, bottom, size_big, size_big],
             'tooltip': 'Logs',
-            'icon': files['images']['svg']['buttons']['logs']
+            'icon': files['assets']['images']['svg']['buttons']['logs']
         },
         'clear_history': {
             'geometry': [margin * 3 + size_big * 2, bottom, size_big, size_big],
             'tooltip': 'Clear history',
-            'icon': files['images']['svg']['buttons']['trash'],
+            'icon': files['assets']['images']['svg']['buttons']['trash'],
             'command': 'clear'
         }
     }

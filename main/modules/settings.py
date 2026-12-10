@@ -228,7 +228,7 @@ class SETTINGS():
 
                 with open(files['data']['settings'], 'w', encoding = 'utf-8') as file:
                     json.dump(settings, file, indent = 2, ensure_ascii = False)
-                    text_right.setText(new_path.replace('\\', '/'))
+                text_right.setText(new_path.replace('\\', '/'))
 
         card = self.Block_Setting('The path of saved videos', Settings_Layouts.blocks['folder'])
 

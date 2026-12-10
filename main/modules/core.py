@@ -127,7 +127,7 @@ class CORE:
         # Проверка ссылки
         if not url.startswith(('http://', 'https://')):
             self.signals.signal_status.emit('error', 'Incorrect link')
-            self.signals.signal_preview.emit(str(files['images']['png']['preview']))
+            self.signals.signal_preview.emit(str(files['assets']['images']['png']['preview']))
             log.error('Incorrect link')
             return False
 
@@ -282,7 +282,7 @@ class CORE:
 
         full_message = f'Error {code}. {errors.get(code, '?')}'
         self.signals.signal_status.emit('error', full_message)
-        self.signals.signal_preview.emit(str(files['images']['png']['preview']))
+        self.signals.signal_preview.emit(str(files['assets']['images']['png']['preview']))
         log.error(full_message)
         return False
 
@@ -306,13 +306,13 @@ class CORE:
 
         except requests.exceptions.ConnectionError:
             self.signals.signal_status.emit('error', f'Connection error to "{self.domain}": resource may be blocked and may require VPN or proxy')
-            self.signals.signal_preview.emit(str(files['images']['png']['preview']))
+            self.signals.signal_preview.emit(str(files['assets']['images']['png']['preview']))
             log.error(f'Connection error to "{self.domain}": resource may be blocked and may require VPN or proxy')
             return False
 
         except requests.exceptions.Timeout:
             self.signals.signal_status.emit('error', f'Exceeded waiting time for a response from "{self.domain}"')
-            self.signals.signal_preview.emit(str(files['images']['png']['preview']))
+            self.signals.signal_preview.emit(str(files['assets']['images']['png']['preview']))
             log.error(f'Exceeded waiting time for a response from "{self.domain}"')
             return False
 
@@ -344,11 +344,11 @@ class CORE:
 
         elif domain == sites['rule34video']['domain']:
             source = self.page.select('a.tag_item')
-            self.video = next((node.get('href') for tag in tags for node in source if tag in node.text.lower()), '')
+            self.video = next((node.get('href') for tag in tags_quality for node in source if tag in node.text.lower()), '')
 
         elif domain == sites['xgroovy']['domain']:
             source = self.page.select('source')
-            self.video = next((node.get('src') for tag in tags for node in source if node.get('title') == tag), '')
+            self.video = next((node.get('src') for tag in tags_quality for node in source if node.get('title') == tag), '')
 
         elif domain == sites['pornobomba']['domain']:
             source = re.findall(r'https?://[^\s"\'<>]+?/get_file/\d+/[0-9a-f]+/\d+/\d+/\d+\.mp4/?', str(self.page))
@@ -356,7 +356,7 @@ class CORE:
 
         if self.video == '' or self.video == None:
             self.signals.signal_status.emit('error', 'Video extraction error')
-            self.signals.signal_preview.emit(str(files['images']['png']['preview']))
+            self.signals.signal_preview.emit(str(files['assets']['images']['png']['preview']))
             log.error('Video extraction error')
             return False
 
@@ -375,7 +375,7 @@ class CORE:
             pattern = sites[self.site]['preview_pattern']
 
             if '{tag}' in pattern:
-                for tag in tags:
+                for tag in tags_quality:
                     match = re.search(pattern.replace('{tag}', re.escape(tag)), str(self.page))
                     if match:
                         image = match.group(0)
@@ -452,7 +452,7 @@ class CORE:
 
         if self.site is None:
             self.signals.signal_status.emit('warning', f'Downloads are only available from {placeholder}')
-            self.signals.signal_preview.emit(str(files['images']['png']['preview']))
+            self.signals.signal_preview.emit(str(files['assets']['images']['png']['preview']))
             log.warning(f'Downloads are only available from {placeholder}')
             return
 

@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 os.system('')
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'content'))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'assets' / 'config'))
 
 # Локальные модули
 try:
@@ -69,14 +69,14 @@ if __name__ == '__main__':
         app.setQuitOnLastWindowClosed(True)
 
         # Основной шрифт
-        font_id = QFontDatabase.addApplicationFont(str(files['content']['font']))
+        font_id = QFontDatabase.addApplicationFont(str(files['assets']['fonts']['font']))
         if font_id != -1:
             app.setFont(QFont(QFontDatabase.applicationFontFamilies(font_id)[0]))
 
         # Моноширный шрифт
-        font_logs_id = QFontDatabase.addApplicationFont(str(files['content']['font_logs']))
+        font_logs_id = QFontDatabase.addApplicationFont(str(files['assets']['fonts']['font_logs']))
         if font_logs_id != -1:
-            files['content']['font_logs'] = QFontDatabase.applicationFontFamilies(font_logs_id)[0]
+            files['assets']['fonts']['font_logs'] = QFontDatabase.applicationFontFamilies(font_logs_id)[0]
 
         # Защита от повторного запуска
         lock = QLockFile(str(project / 'app.lock'))

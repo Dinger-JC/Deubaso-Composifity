@@ -26,7 +26,7 @@ class MAIN():
         self.settings = SETTINGS(self.window)
 
         # Отрисовка
-        Window(self.window, f'{name} - Porn Parser', name)
+        Window(self.window, f'{name} - Download', name)
 
         self.Block_Input()
 
@@ -92,14 +92,14 @@ class MAIN():
 
         icon = QLabel(self.input)
         icon.setGeometry(11, 11, size_icon.width(), size_icon.height())
-        icon.setPixmap(QPixmap(str(files['images']['svg']['other']['link'])))
+        icon.setPixmap(QPixmap(str(files['assets']['images']['svg']['other']['link'])))
         icon.setScaledContents(True)
 
     def Text_Content(self, title: str):
         '''Блок названия контента'''
         icon = QLabel(self.window)
         icon.setGeometry(21, 165, 44, 44)
-        icon.setPixmap(QPixmap(str(files['images']['svg']['other']['download'])).scaled(
+        icon.setPixmap(QPixmap(str(files['assets']['images']['svg']['other']['download'])).scaled(
             44, 44,
             Qt.KeepAspectRatio,
             Qt.SmoothTransformation
@@ -124,7 +124,7 @@ class MAIN():
                 QLabel {{
                     color: {colors['signal']['info']};
                     font-size: {font_small}px;
-                    font-family: {files['content']['font_logs']};
+                    font-family: {files['assets']['fonts']['font_logs']};
                 }}
             ''')
         return self.status
@@ -135,7 +135,7 @@ class MAIN():
             QLabel {{
                 color: {colors['signal'].get(type)};
                 font-size: {font_small}px;
-                font-family: {files['content']['font_logs']};
+                font-family: {files['assets']['fonts']['font_logs']};
             }}
         ''')
 
@@ -217,7 +217,7 @@ class MAIN():
                 
                     color: {color};
                     font-size: {font_small}px;
-                    font-family: {files['content']['font_logs']};
+                    font-family: {files['assets']['fonts']['font_logs']};
                 }}
             ''')
             setText(text)
@@ -340,7 +340,7 @@ class MAIN():
         ''')
 
         # Подгон размера
-        scaled_pixmap = QPixmap(str(files['images']['png']['preview'])).scaled(
+        scaled_pixmap = QPixmap(str(files['assets']['images']['png']['preview'])).scaled(
             QSize(size_preview[0], size_preview[1]),
             Qt.AspectRatioMode.KeepAspectRatio,
             Qt.TransformationMode.SmoothTransformation
@@ -387,7 +387,7 @@ class MAIN():
         )
         icon.setAlignment(Qt.AlignmentFlag.AlignCenter | Qt.AlignmentFlag.AlignVCenter)
         icon.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        icon.setPixmap(QPixmap(str(files['images']['svg']['other']['download'])).scaled(
+        icon.setPixmap(QPixmap(str(files['assets']['images']['svg']['other']['download'])).scaled(
             size_icon,
             Qt.KeepAspectRatio,
             Qt.SmoothTransformation
